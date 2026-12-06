@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Extrélia Immo — Le juste prix, sans hésiter | Agent immobilier IA gratuit</title>
+  <meta name="description" content="Extrélia Immo, l'agent immobilier IA 100 % gratuit pour les particuliers : décrivez votre projet en langage naturel, obtenez une estimation du juste prix et les agences les plus adaptées." />
+  <meta name="theme-color" content="#070714" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Extrélia Immo" />
+  <meta property="og:title" content="Extrélia Immo — Le juste prix, sans hésiter." />
+  <meta property="og:description" content="Recherche en langage naturel, juste prix et mise en relation avec des agences adaptées." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Sora', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { ink: '#070714', violet: { 450: '#8b5cf6' } },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+            pop: { '0%': { opacity: 0, transform: 'translateY(12px) scale(.98)' }, '100%': { opacity: 1, transform: 'none' } }
+          },
+          animation: { float: 'float 9s ease-in-out infinite', shimmer: 'shimmer 2.2s linear infinite', pop: 'pop .5s cubic-bezier(.2,.8,.2,1) both' }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --glass: rgba(255,255,255,.055); --stroke: rgba(255,255,255,.12); }
+    html, body { background: #070714; }
+    body { padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; }
+    .glass { background: var(--glass); border: 1px solid var(--stroke); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+    .glass-strong { background: rgba(14,12,34,.72); border: 1px solid var(--stroke); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); }
+    .grad-text { background: linear-gradient(100deg,#c4b5fd 0%,#8b5cf6 35%,#22d3ee 75%,#a5f3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .btn-grad { background: linear-gradient(110deg,#7c3aed,#6366f1 45%,#06b6d4); box-shadow: 0 10px 40px -10px rgba(124,58,237,.7); }
+    .btn-grad:hover { filter: brightness(1.12); }
+    .ring-grad { position: relative; }
+    .ring-grad::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(130deg,rgba(139,92,246,.9),rgba(34,211,238,.6),transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .skeleton { background: linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 75%); background-size: 200% 100%; }
+    .noise { position: fixed; inset: 0; pointer-events: none; opacity: .05; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    section[id], #results, #captureWrap { scroll-margin-top: 96px; }
+    input, textarea, select { font-size: 16px; } /* évite le zoom auto sur iPhone */
+    .field { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: .9rem; padding: .8rem 1rem; color: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .field:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,.18); }
+    .field::placeholder { color: rgba(255,255,255,.4); }
+    select.field option { background: #12102a; }
+    .gauge { background: conic-gradient(from 180deg,#22d3ee 0deg,#8b5cf6 var(--deg),rgba(255,255,255,.08) var(--deg)); }
+    ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #2a2550; border-radius: 8px; }
+  </style>
+</head>
+<body class="font-sans text-slate-200 antialiased overflow-x-hidden">
+  <div class="noise"></div>
+  <!-- Fond animé -->
+  <div aria-hidden="true" class="fixed inset-0 -z-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-violet-600/30 blur-[120px] animate-float"></div>
+    <div class="absolute top-1/3 -right-40 h-[30rem] w-[30rem] rounded-full bg-cyan-500/20 blur-[120px] animate-float" style="animation-delay:-3s"></div>
+    <div class="absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full bg-indigo-600/20 blur-[120px] animate-float" style="animation-delay:-6s"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40" style="padding-top:env(safe-area-inset-top)">
+    <nav class="mx-auto mt-3 max-w-6xl px-3">
+      <div class="glass-strong flex items-center justify-between rounded-2xl px-4 py-3">
+        <a href="#" class="flex items-center gap-2.5">
+          <img src="./icon-192.png" alt="" class="h-8 w-8 rounded-lg" />
+          <span class="font-display text-lg font-bold tracking-tight text-white">Extrélia Immo</span>
+          <span class="hidden sm:inline rounded-full border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-200">IA immobilière</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+          <a href="#simulateur" class="hover:text-white transition">Simulateur</a>
+          <a href="#biens" class="hover:text-white transition">Biens à vendre</a>
+          <a href="#fonctionnement" class="hover:text-white transition">Fonctionnement</a>
+          <a href="#pros" class="hover:text-white transition">Espace Pros</a>
+          <a href="#faq" class="hover:text-white transition">FAQ</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="installBtn" class="hidden rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10 transition">📲 Installer</button>
+          <a href="#pros" class="btn-grad rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition">Je suis pro</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO + SIMULATEUR -->
+    <section id="simulateur" class="mx-auto max-w-6xl px-4 pt-14 sm:pt-20 pb-16">
+      <div class="text-center max-w-3xl mx-auto animate-pop">
+        <div class="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs text-slate-300">
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+          100 % gratuit pour les particuliers · Sans inscription
+        </div>
+        <h1 class="mt-6 font-display text-4xl sm:text-6xl font-extrabold leading-[1.05] tracking-tight text-white">
+          Le juste prix,<br /><span class="grad-text">sans hésiter.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-400">
+          Votre agent immobilier IA, gratuit. Décrivez votre projet en une phrase : Extrélia Immo analyse, estime le juste prix et vous met en relation avec les agences adaptées.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-5">
+        <!-- Saisie -->
+        <div class="lg:col-span-2 glass ring-grad rounded-3xl p-5 sm:p-6">
+          <label for="query" class="font-display text-sm font-semibold text-white">Votre projet immobilier</label>
+          <textarea id="query" rows="5" class="field mt-3 resize-none" placeholder="Ex : Je cherche un T3 de 65 m² à Lille avec balcon, budget 230 000 €, proche métro"></textarea>
+          <div class="mt-3 flex flex-wrap gap-2" id="examples">
+            <button data-ex="Je cherche un T3 de 65 m² à Lille avec balcon, budget 230 000 €, proche métro" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:border-violet-400/50 hover:text-white transition">🏙️ Achat T3 Lille</button>
+            <button data-ex="Je veux vendre ma maison de 110 m² avec jardin et garage à Arras, j'en demande 260 000 €" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:border-violet-400/50 hover:text-white transition">🏡 Vendre à Arras</button>
+            <button data-ex="Location studio 25 m² à Paris meublé, max 900 € par mois" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:border-violet-400/50 hover:text-white transition">🔑 Louer à Paris</button>
+            <button data-ex="Estimer mon appartement de 80 m² à Bordeaux, 4 pièces, terrasse, parking" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:border-violet-400/50 hover:text-white transition">📈 Estimer à Bordeaux</button>
+          </div>
+          <button id="analyzeBtn" class="btn-grad mt-5 w-full rounded-2xl py-3.5 font-display font-semibold text-white transition active:scale-[.99]">
+            ✨ Analyser mon projet
+          </button>
+          <p class="mt-3 text-[11px] leading-relaxed text-slate-500">
+            Analyse instantanée réalisée dans votre navigateur. Les estimations sont indicatives (données de démonstration) et ne remplacent pas l'avis d'un professionnel.
+          </p>
+        </div>
+
+        <!-- Résultats -->
+        <div class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 min-h-[420px]" aria-live="polite">
+          <div id="emptyState" class="flex h-full min-h-[380px] flex-col items-center justify-center text-center">
+            <div class="h-16 w-16 rounded-2xl btn-grad grid place-items-center text-2xl">🔮</div>
+            <h3 class="mt-4 font-display text-lg font-semibold text-white">L'analyse apparaîtra ici</h3>
+            <p class="mt-2 max-w-sm text-sm text-slate-400">Ville, surface, budget, nombre de pièces, extérieur… Extrélia Immo comprend votre phrase et calcule instantanément.</p>
+          </div>
+
+          <div id="thinking" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 rounded-xl btn-grad grid place-items-center animate-pulse">🧠</div>
+              <p id="thinkingText" class="font-display text-sm text-violet-200">Lecture de votre demande…</p>
+            </div>
+            <div class="skeleton animate-shimmer h-20 rounded-2xl"></div>
+            <div class="grid grid-cols-2 gap-3"><div class="skeleton animate-shimmer h-28 rounded-2xl"></div><div class="skeleton animate-shimmer h-28 rounded-2xl"></div></div>
+            <div class="skeleton animate-shimmer h-32 rounded-2xl"></div>
+          </div>
+
+          <div id="results" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Formulaire de capture -->
+      <div id="captureWrap" class="hidden mt-6 glass-strong ring-grad rounded-3xl p-5 sm:p-7 animate-pop">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Recevez votre dossier complet et soyez mis en relation</h3>
+            <p class="text-sm text-slate-400 mt-1">Gratuit et sans engagement. Vous choisissez ensuite qui vous recontacte.</p>
+          </div>
+          <span class="text-xs text-emerald-300">● Vous gardez la main</span>
+        </div>
+        <form id="leadForm" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST" class="mt-5 grid gap-3 sm:grid-cols-2">
+          <input type="hidden" name="_subject" value="Extrélia Immo — Nouveau lead particulier" />
+          <input type="hidden" name="source" value="extrelia-immo-simulateur" />
+          <input type="hidden" name="analyse_ia" id="leadAnalysis" />
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <input required name="prenom" class="field" placeholder="Prénom" autocomplete="given-name" />
+          <input required type="email" name="email" class="field" placeholder="E-mail" autocomplete="email" />
+          <input type="tel" name="telephone" class="field" placeholder="Téléphone (facultatif)" autocomplete="tel" />
+          <select name="delai" class="field">
+            <option value="Dès que possible">Délai : dès que possible</option>
+            <option value="Moins de 3 mois">Moins de 3 mois</option>
+            <option value="3 à 6 mois">3 à 6 mois</option>
+            <option value="Je me renseigne">Je me renseigne</option>
+          </select>
+          <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-slate-400">
+            <input required type="checkbox" name="consentement_rgpd" value="oui" class="mt-0.5 h-4 w-4 accent-violet-500" />
+            J'accepte que mes données soient utilisées pour traiter ma demande et transmises aux agences que je sélectionne. Je peux retirer mon consentement à tout moment (<a href="./confidentialite.html" class="underline">confidentialité</a>).
+          </label>
+          <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-semibold text-white transition">Recevoir mon dossier gratuit →</button>
+          <p class="form-status sm:col-span-2 text-sm"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- BIENS À VENDRE -->
+    <section id="biens" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">Biens à vendre</p>
+          <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">Les biens de nos agences partenaires</h2>
+          <p class="mt-3 text-slate-400">Photos, prix, honoraires et performance énergétique : tout est affiché, avant même de contacter l'agence.</p>
+        </div>
+        <a href="#deposer" class="self-start md:self-auto rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">Agence ? Déposez vos biens</a>
+      </div>
+
+      <div class="mt-8 glass rounded-2xl p-3 sm:p-4 grid gap-3 grid-cols-2 md:grid-cols-4">
+        <label class="sr-only" for="fVille">Ville</label>
+        <select id="fVille" class="field"><option value="">Toutes les villes</option></select>
+        <label class="sr-only" for="fType">Type de bien</label>
+        <select id="fType" class="field"><option value="">Tous les types</option><option>Appartement</option><option>Maison</option><option>Terrain</option><option>Local</option></select>
+        <label class="sr-only" for="fBudget">Budget maximum</label>
+        <select id="fBudget" class="field">
+          <option value="">Budget max</option><option value="100000">100 000 €</option><option value="150000">150 000 €</option>
+          <option value="200000">200 000 €</option><option value="300000">300 000 €</option><option value="500000">500 000 €</option>
+        </select>
+        <label class="sr-only" for="fTri">Trier</label>
+        <select id="fTri" class="field"><option value="recent">Plus récents</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="surface">Plus grands</option></select>
+      </div>
+
+      <p id="biensCount" class="mt-5 text-sm text-slate-400"></p>
+      <div id="biensGrid" class="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="biensEmpty" class="hidden mt-6 glass rounded-3xl p-8 text-center">
+        <p class="font-display text-lg font-semibold text-white">Aucun bien ne correspond pour l'instant</p>
+        <p class="mt-2 text-sm text-slate-400">Décrivez votre projet dans le simulateur : nous vous prévenons dès qu'un bien correspondant arrive.</p>
+        <a href="#simulateur" class="btn-grad mt-5 inline-block rounded-xl px-5 py-3 text-sm font-semibold text-white">Décrire mon projet</a>
+      </div>
+    </section>
+
+    <!-- FONCTIONNEMENT -->
+    <section id="fonctionnement" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">Comment ça marche</p>
+        <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">Le comparateur immobilier qui pense pour vous</h2>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="text-3xl">💬</div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-white">1. Langage naturel</h3>
+          <p class="mt-2 text-sm text-slate-400">Pas de filtres interminables : vous écrivez votre besoin, Extrélia Immo extrait ville, surface, budget, pièces et critères.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="text-3xl">📊</div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-white">2. Juste prix prédictif</h3>
+          <p class="mt-2 text-sm text-slate-400">Fourchette de prix, écart avec le marché et tension locale pour savoir si un bien est surévalué ou une affaire.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="text-3xl">🤝</div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-white">3. Matching agences</h3>
+          <p class="mt-2 text-sm text-slate-400">Les agences les plus pertinentes pour votre secteur et votre projet. Vous gardez la main sur qui vous contacte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACE PROS -->
+    <section id="pros" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="glass-strong rounded-[2rem] p-5 sm:p-10">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-violet-300">Espace Professionnels</p>
+          <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">Des acquéreurs et vendeurs qualifiés, <span class="grad-text">au moment où ils décident.</span></h2>
+          <p class="mt-4 text-slate-400">Un modèle hybride et transparent : vous payez à l'action (clic ou lead qualifié) et/ou vous sécurisez votre visibilité avec un abonnement et des enchères de zone. Aucune commission sur vos ventes.</p>
+        </div>
+
+        <div class="mt-8 glass ring-grad rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-white"><span class="text-xl">🎁</span> <strong>3 leads offerts pour tester</strong> <span class="text-slate-400 text-sm">— sans engagement, sans carte bancaire.</span></p>
+          <a href="#proForm" class="btn-grad rounded-xl px-4 py-2.5 text-sm font-semibold text-white text-center">Je teste gratuitement</a>
+        </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <div class="glass rounded-3xl p-6 flex flex-col">
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Paiement à l'action</span>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Au clic</h3>
+            <p class="mt-3 font-display text-2xl font-extrabold text-white">Payez la visite</p>
+            <p class="text-xs text-slate-500">uniquement quand un particulier clique vers votre fiche ou votre site</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-300 flex-1">
+              <li>✓ Aucun engagement</li><li>✓ Budget quotidien plafonné</li><li>✓ Prix adapté à votre secteur</li>
+            </ul>
+          </div>
+          <div class="glass rounded-3xl p-6 flex flex-col ring-grad">
+            <span class="text-xs font-semibold uppercase tracking-wider text-violet-300">Paiement à l'action</span>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Au lead qualifié</h3>
+            <p class="mt-3 font-display text-2xl font-extrabold text-white">Payez le contact</p>
+            <p class="text-xs text-slate-500">uniquement pour un contact vérifié avec projet chiffré</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-300 flex-1">
+              <li>✓ Projet, budget, délai et secteur qualifiés par l'IA</li><li>✓ Vendeurs, acquéreurs ou locataires : vous choisissez</li><li>✓ Lead non conforme = recrédité</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-6 flex flex-col btn-grad">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white/80">Visibilité prioritaire</span>
+            <h3 class="mt-2 font-display text-xl font-bold text-white">Abonnement + Enchères de zone</h3>
+            <p class="mt-3 font-display text-2xl font-extrabold text-white">Réservez votre secteur</p>
+            <p class="text-xs text-white/75">forfait mensuel adapté à votre zone</p>
+            <ul class="mt-5 space-y-2 text-sm text-white/90 flex-1">
+              <li>✓ Mise en avant prioritaire + badge vérifié</li><li>✓ Enchères sur vos codes postaux clés</li><li>✓ Bilan mensuel de vos demandes</li><li>✓ Leads inclus selon palier</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-5 text-xs text-slate-500">Les positions sponsorisées sont signalées aux particuliers. Tarifs communiqués sur demande, selon votre zone.</p>
+
+        <!-- Formulaire partenaire -->
+        <div class="mt-10 grid gap-8 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <h3 class="font-display text-2xl font-bold text-white">Devenir agence partenaire</h3>
+            <p class="mt-3 text-sm text-slate-400">Indiquez votre zone et votre formule préférée. Nous vous envoyons vos tarifs et activons vos 3 leads offerts.</p>
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="glass rounded-2xl p-4">🎯 <strong class="text-white">Ciblage par code postal</strong><br /><span class="text-slate-400">Achat, vente, location, gestion.</span></div>
+              <div class="glass rounded-2xl p-4">⚡ <strong class="text-white">Leads en temps réel</strong><br /><span class="text-slate-400">Par e-mail, dès leur arrivée.</span></div>
+            </div>
+          </div>
+          <form id="proForm" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST" class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="_subject" value="Extrélia Immo — Nouvelle inscription partenaire" />
+            <input type="hidden" name="source" value="extrelia-immo-pro" />
+            <input type="hidden" name="offre" value="3 leads offerts" />
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+            <input required name="agence" class="field sm:col-span-2" placeholder="Nom de l'agence" autocomplete="organization" />
+            <input required name="contact" class="field" placeholder="Nom du contact" autocomplete="name" />
+            <input required type="email" name="email" class="field" placeholder="E-mail professionnel" autocomplete="email" />
+            <input required type="tel" name="telephone" class="field" placeholder="Téléphone" autocomplete="tel" />
+            <input name="siret" class="field" placeholder="SIRET" inputmode="numeric" />
+            <input name="carte_pro" class="field" placeholder="N° carte professionnelle (T/G)" />
+            <input required name="zones" class="field" placeholder="Codes postaux ciblés (ex : 59000, 62300)" />
+            <select name="formule" class="field sm:col-span-2">
+              <option value="Clics">Formule : paiement au clic</option>
+              <option value="Leads">Paiement au lead qualifié</option>
+              <option value="Abonnement + enchères" selected>Abonnement + enchères de zone</option>
+              <option value="Je veux en discuter">Je veux en discuter</option>
+            </select>
+            <textarea name="message" rows="3" class="field sm:col-span-2 resize-none" placeholder="Votre spécialité, volume de mandats, attentes…"></textarea>
+            <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-slate-400">
+              <input required type="checkbox" name="consentement" value="oui" class="mt-0.5 h-4 w-4 accent-violet-500" />
+              J'accepte d'être recontacté par Extrélia Immo au sujet de l'offre partenaire.
+            </label>
+            <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-semibold text-white transition">Recevoir mes tarifs + 3 leads offerts →</button>
+            <p class="form-status sm:col-span-2 text-sm"></p>
+          </form>
+        </div>
+        <!-- Dépôt de biens par les agences -->
+        <div id="deposer" class="mt-10 grid gap-8 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <h3 class="font-display text-2xl font-bold text-white">Déposer un bien</h3>
+            <p class="mt-3 text-sm text-slate-400">Envoyez-nous la fiche du bien. Nous la mettons en ligne sous 48 h ouvrées après vérification de votre carte professionnelle.</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-300">
+              <li>✓ Jusqu'à 10 photos (lien de partage Drive, Dropbox ou WeTransfer)</li>
+              <li>✓ Prix, honoraires et classe énergie obligatoires</li>
+              <li>✓ Retrait du bien sur simple demande</li>
+            </ul>
+          </div>
+          <form id="bienForm" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST" class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="_subject" value="Extrélia Immo — Nouveau bien déposé" />
+            <input type="hidden" name="source" value="extrelia-depot-bien" />
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+            <input required name="agence" class="field" placeholder="Nom de l'agence" autocomplete="organization" />
+            <input required type="email" name="email" class="field" placeholder="E-mail de l'agence" autocomplete="email" />
+            <input required name="carte_pro" class="field" placeholder="N° carte professionnelle (T)" />
+            <input required type="tel" name="telephone" class="field" placeholder="Téléphone" autocomplete="tel" />
+            <select required name="type_bien" class="field"><option value="">Type de bien</option><option>Appartement</option><option>Maison</option><option>Terrain</option><option>Local</option></select>
+            <input required name="ville" class="field" placeholder="Ville et code postal" />
+            <input required name="prix" class="field" placeholder="Prix affiché (honoraires inclus)" inputmode="numeric" />
+            <input required name="honoraires" class="field" placeholder="Honoraires (ex : 5 % TTC acquéreur)" />
+            <input required name="surface" class="field" placeholder="Surface habitable (m²)" inputmode="numeric" />
+            <input name="pieces" class="field" placeholder="Nombre de pièces" inputmode="numeric" />
+            <select required name="dpe" class="field"><option value="">Classe énergie (DPE)</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>Non soumis</option></select>
+            <select name="ges" class="field"><option value="">Classe climat (GES)</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+            <input required type="url" name="lien_photos" class="field sm:col-span-2" placeholder="Lien vers les photos (Drive, Dropbox, WeTransfer)" />
+            <textarea name="description" rows="3" class="field sm:col-span-2 resize-none" placeholder="Description, atouts, estimation des dépenses annuelles d'énergie…"></textarea>
+            <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-slate-400">
+              <input required type="checkbox" name="mandat" value="oui" class="mt-0.5 h-4 w-4 accent-violet-500" />
+              Je certifie détenir un mandat en cours de validité pour ce bien et les droits sur les photos transmises.
+            </label>
+            <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-semibold text-white transition">Envoyer le bien →</button>
+            <p class="form-status sm:col-span-2 text-sm"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-4 py-16">
+      <h2 class="text-center font-display text-3xl font-bold text-white">Questions fréquentes</h2>
+      <div class="mt-8 space-y-3">
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">C'est vraiment gratuit ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-slate-400">Oui, à 100 % pour les particuliers. Extrélia Immo est financé par les professionnels qui paient pour être visibles ou recevoir des demandes qualifiées.</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Comment les agences sont-elles classées ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-slate-400">Par pertinence (secteur, type de bien, spécialité). Les positions payantes sont toujours signalées par la mention « Sponsorisé ».</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">L'estimation est-elle fiable ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-slate-400">Elle donne une tendance indicative. Seule une visite par un professionnel permet une estimation précise.</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Puis-je installer Extrélia Immo sur mon téléphone ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-slate-400">Oui. Sur Android : bouton « Installer ». Sur iPhone : dans Safari, touchez Partager puis « Sur l'écran d'accueil ».</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 mt-6">
+    <div class="mx-auto max-w-6xl px-4 py-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-slate-500">
+      <p>© <span id="year"></span> Extrélia Immo — Le juste prix, sans hésiter. Estimations indicatives, non contractuelles.</p>
+      <p class="flex gap-4"><a href="./mentions-legales.html" class="hover:text-slate-300">Mentions légales</a><a href="./confidentialite.html" class="hover:text-slate-300">Confidentialité</a><span>Fait par Saïd</span></p>
+    </div>
+  </footer>
+
+  <!-- Aide installation iPhone -->
+  <!-- Fiche bien (fenêtre) -->
+  <div id="bienModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="min-h-full flex items-end sm:items-center justify-center p-0 sm:p-6">
+      <div class="glass-strong w-full max-w-3xl rounded-t-3xl sm:rounded-3xl overflow-hidden" style="padding-bottom: env(safe-area-inset-bottom)">
+        <div id="bmBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="iosHint" class="hidden fixed inset-x-3 z-50 glass-strong rounded-2xl p-4 text-sm text-slate-200 animate-pop" style="bottom:calc(14px + env(safe-area-inset-bottom))">
+    <div class="flex items-start gap-3">
+      <img src="./icon-192.png" class="h-10 w-10 rounded-xl" alt="" />
+      <div class="flex-1">
+        <p class="font-semibold text-white">Installer Extrélia Immo sur votre iPhone</p>
+        <p class="mt-1 text-slate-400">Touchez <strong class="text-white">Partager</strong> <span aria-hidden="true">⬆️</span> puis <strong class="text-white">« Sur l'écran d'accueil »</strong>.</p>
+      </div>
+      <button id="iosClose" class="text-slate-400 hover:text-white text-lg leading-none" aria-label="Fermer">×</button>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ===== Données indicatives (DÉMONSTRATION) — prix moyen €/m² appartement =====
+       À remplacer par des données réelles (ex. DVF / data.gouv.fr) avant mise en production. */
+    const CITY_PRICES = {
+      'paris': 9500, 'lyon': 4700, 'marseille': 3500, 'toulouse': 3500, 'nice': 5000, 'nantes': 3600,
+      'montpellier': 3700, 'strasbourg': 3500, 'bordeaux': 4500, 'lille': 3400, 'rennes': 3800,
+      'reims': 2500, 'le havre': 2200, 'saint-étienne': 1400, 'toulon': 3200, 'grenoble': 2700,
+      'dijon': 2700, 'angers': 3200, 'nîmes': 2600, 'villeurbanne': 3900, 'clermont-ferrand': 2400,
+      'le mans': 1900, 'aix-en-provence': 5300, 'brest': 2100, 'tours': 2900, 'amiens': 2300,
+      'limoges': 1700, 'annecy': 5500, 'perpignan': 1800, 'metz': 2100, 'nancy': 2200, 'rouen': 2600,
+      'orléans': 2500, 'caen': 2700, 'lens': 1400, 'arras': 2100, 'béthune': 1500, 'bruay-la-buissière': 1100,
+      'valenciennes': 1600, 'douai': 1500, 'dunkerque': 1800, 'calais': 1500, 'boulogne-sur-mer': 1800,
+      'roubaix': 1700, 'tourcoing': 1800, 'versailles': 7000, 'boulogne-billancourt': 8200, 'la rochelle': 4300,
+      'biarritz': 6800, 'avignon': 2500, 'poitiers': 2100, 'besançon': 2200, 'mulhouse': 1300, 'liévin': 1300
+    };
+    const NATIONAL_AVG = 3100;
+
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+    const fmt = (n) => Math.round(n).toLocaleString('fr-FR') + ' €';
+    const fmtK = (n) => n >= 1e6 ? (n / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' M€' : Math.round(n / 1000).toLocaleString('fr-FR') + ' k€';
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function parseNumber(raw) { return parseFloat(raw.replace(/\s/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')); }
+
+    function parseQuery(text) {
+      const t = norm(text);
+      const r = { raw: text, intent: 'acheter', type: 'appartement', city: null, cityLabel: null, surface: null, rooms: null, budget: null, monthly: false, features: [] };
+
+      if (/\b(vendre|vends|mettre en vente|je vends)\b/.test(t)) r.intent = 'vendre';
+      else if (/\b(estim|combien vaut|valeur)\w*/.test(t)) r.intent = 'estimer';
+      else if (/\b(lou(er|e|ons)|location|bail|par mois|\/mois|loyer)\b/.test(t)) r.intent = 'louer';
+      else if (/\b(investi|rentab|locatif)\w*/.test(t)) r.intent = 'investir';
+
+      if (/\bmaison|pavillon|longere|villa\b/.test(t)) r.type = 'maison';
+      else if (/\bstudio\b/.test(t)) r.type = 'studio';
+      else if (/\bloft\b/.test(t)) r.type = 'loft';
+      else if (/\bterrain\b/.test(t)) r.type = 'terrain';
+
+      // Ville (dictionnaire) puis code postal
+      const keys = Object.keys(CITY_PRICES).sort((a, b) => b.length - a.length);
+      for (const k of keys) {
+        const nk = norm(k);
+        const re = new RegExp('(^|[^a-z])' + nk.replace(/[-\s]/g, '[-\\s]') + '([^a-z]|$)');
+        if (re.test(t)) { r.city = k; r.cityLabel = k.replace(/(^|[-\s])\S/g, (m) => m.toUpperCase()); break; }
+      }
+      if (!r.city) {
+        const m = t.match(/\ba\s+([a-z][a-z\-]{2,}(?:\s[a-z\-]{3,})?)/);
+        const cp = t.match(/\b(\d{5})\b/);
+        if (cp) r.cityLabel = 'secteur ' + cp[1];
+        else if (m && !/^(proximite|prix|partir|max|moins|vendre|louer|acheter)/.test(m[1])) r.cityLabel = m[1].replace(/(^|[-\s])\S/g, (x) => x.toUpperCase());
+      }
+
+      const s = t.match(/(\d{2,4}(?:[.,]\d+)?)\s*(m2|m²|m\b|metres? carres?)/);
+      if (s) r.surface = parseNumber(s[1]);
+
+      const p = t.match(/\bt\s?(\d)\b|\bf(\d)\b|(\d)\s*pieces?/);
+      if (p) r.rooms = parseInt(p[1] || p[2] || p[3], 10);
+      else { const c = t.match(/(\d)\s*chambres?/); if (c) r.rooms = parseInt(c[1], 10) + 1; }
+      if (r.type === 'studio') r.rooms = 1;
+
+      // Budget / prix demandé
+      const b = t.match(/(\d[\d\s.,]*)\s*(m€|millions?|k€|k\b|000\s*€|€|euros?|eur\b)/g);
+      if (b) {
+        let best = null;
+        for (const chunk of b) {
+          const mm = chunk.match(/(\d[\d\s.,]*)\s*(m€|millions?|k€|k\b|000\s*€|€|euros?|eur\b)/);
+          let v = parseNumber(mm[1]);
+          const u = mm[2];
+          if (/^m€|million/.test(u)) v *= 1e6; else if (/^k/.test(u)) v *= 1000; else if (/^000/.test(u)) v *= 1000;
+          if (!isNaN(v) && (best === null || v > best)) best = v;
+        }
+        r.budget = best;
+        if (best && best < 8000) { r.monthly = true; if (r.intent === 'acheter') r.intent = 'louer'; }
+      }
+
+      const F = { jardin: '🌿 Jardin', balcon: '🌇 Balcon', terrasse: '☀️ Terrasse', parking: '🚗 Parking', garage: '🚙 Garage', ascenseur: '🛗 Ascenseur', piscine: '🏊 Piscine', meubl: '🛋️ Meublé', 'metro': '🚇 Proche métro', gare: '🚆 Proche gare', ecole: '🏫 Proche écoles', cave: '📦 Cave', neuf: '✨ Neuf', renov: '🛠️ À rénover', calme: '🤫 Calme', vue: '🌅 Vue' };
+      for (const [k, v] of Object.entries(F)) if (t.includes(k)) r.features.push(v);
+
+      if (!r.surface && r.rooms) r.surface = r.type === 'maison' ? 25 + r.rooms * 20 : 12 + r.rooms * 20;
+      return r;
+    }
+
+    function analyze(r) {
+      const base = r.city ? CITY_PRICES[r.city] : NATIONAL_AVG;
+      let ppm = base;
+      const typeF = { maison: 0.92, studio: 1.12, loft: 1.08, appartement: 1, terrain: 0.12 }[r.type] || 1;
+      ppm *= typeF;
+      let bonus = 0;
+      r.features.forEach((f) => {
+        if (/Jardin|Terrasse|Piscine|Vue/.test(f)) bonus += 0.04;
+        else if (/Parking|Garage|Balcon|Ascenseur|métro|gare/.test(f)) bonus += 0.025;
+        else if (/Neuf/.test(f)) bonus += 0.12;
+        else if (/rénover/.test(f)) bonus -= 0.15;
+      });
+      ppm *= 1 + Math.min(bonus, 0.25);
+      const rent = 6 + base * 0.0025; // €/m²/mois indicatif
+      const tension = Math.max(18, Math.min(96, Math.round((base / 9500) * 85 + (r.city ? 10 : 0))));
+      const delay = Math.round(110 - tension * 0.8);
+      const out = { ppm, rent, tension, delay, base };
+
+      if (r.surface) {
+        out.value = r.surface * ppm;
+        out.low = out.value * 0.92; out.high = out.value * 1.08;
+        out.monthlyRent = r.surface * rent;
+      }
+      if (r.budget && !r.monthly) {
+        out.affordable = r.budget / ppm;
+        if (out.value) out.gap = (r.budget - out.value) / out.value;
+      }
+      if (r.budget && r.monthly) {
+        out.affordableRent = r.budget / rent;
+        if (out.monthlyRent) out.gap = (r.budget - out.monthlyRent) / out.monthlyRent;
+      }
+      // Score de faisabilité / juste prix
+      let score = 72;
+      if (out.gap !== undefined) {
+        if (r.intent === 'vendre') score = Math.round(90 - Math.max(0, out.gap) * 220 + Math.min(0, out.gap) * 40);
+        else score = Math.round(70 + out.gap * 120);
+      }
+      out.score = Math.max(8, Math.min(98, score));
+      return out;
+    }
+
+    function verdict(r, a) {
+      if (a.gap === undefined) return { tone: 'text-cyan-300', title: 'Projet analysé', text: 'Ajoutez un budget ou un prix pour obtenir le diagnostic « juste prix ».' };
+      const g = a.gap;
+      if (r.intent === 'vendre') {
+        if (g > 0.12) return { tone: 'text-amber-300', title: 'Prix au-dessus du marché', text: `Votre prix dépasse d'environ ${Math.round(g * 100)} % la fourchette estimée : risque de délai de vente allongé et de négociation forte.` };
+        if (g < -0.08) return { tone: 'text-emerald-300', title: 'Prix attractif', text: `Votre prix est ${Math.round(-g * 100)} % sous l'estimation : vente rapide probable, mais vous laissez peut-être de la valeur.` };
+        return { tone: 'text-emerald-300', title: 'Prix cohérent avec le marché', text: 'Votre prix se situe dans la fourchette estimée : bonnes conditions pour une vente dans des délais normaux.' };
+      }
+      if (g >= 0.05) return { tone: 'text-emerald-300', title: 'Budget confortable', text: `Votre budget dépasse d'environ ${Math.round(g * 100)} % le prix estimé : vous avez une marge de choix ou de négociation.` };
+      if (g >= -0.08) return { tone: 'text-cyan-300', title: 'Budget aligné', text: 'Votre budget correspond au marché : soyez réactif, les biens à ce prix partent vite.' };
+      return { tone: 'text-amber-300', title: 'Budget serré', text: `Il manque environ ${Math.round(-g * 100)} % pour ce bien. Pistes : réduire la surface, élargir le secteur ou viser un bien à rafraîchir.` };
+    }
+
+    function agencies(r, a) {
+      const label = r.cityLabel || 'votre secteur';
+      const spec = r.intent === 'louer' ? 'location et gestion locative' : (r.intent === 'vendre' || r.intent === 'estimer') ? 'mandats de vente et estimation' : r.intent === 'investir' ? 'investissement locatif' : 'transaction (' + r.type + ')';
+      return [
+        `Implantée sur ${label}`,
+        `Spécialisée en ${spec}`,
+        r.type === 'maison' ? 'Habituée aux maisons et pavillons' : 'Habituée aux appartements',
+        a.tension >= 70 ? 'Réactive : marché tendu, les biens partent vite' : 'Disponible pour un premier rendez-vous rapide'
+      ];
+    }
+
+    function render(r, a) {
+      const v = verdict(r, a);
+      const intentLabel = { acheter: 'Achat', vendre: 'Vente', louer: 'Location', estimer: 'Estimation', investir: 'Investissement' }[r.intent];
+      const chips = [
+        `🎯 ${intentLabel}`, `🏠 ${r.type[0].toUpperCase() + r.type.slice(1)}`,
+        r.cityLabel ? `📍 ${r.cityLabel}` : '📍 Ville non précisée',
+        r.surface ? `📐 ${Math.round(r.surface)} m²` : null,
+        r.rooms ? `🚪 ${r.rooms} pièce${r.rooms > 1 ? 's' : ''}` : null,
+        r.budget ? `💶 ${r.monthly ? fmt(r.budget) + '/mois' : fmtK(r.budget)}` : null,
+        ...r.features
+      ].filter(Boolean);
+
+      const isRent = r.intent === 'louer';
+      const mainLabel = isRent ? 'Loyer estimé' : (r.intent === 'vendre' || r.intent === 'estimer') ? 'Valeur estimée' : 'Prix de marché estimé';
+      const main = isRent
+        ? (a.monthlyRent ? `${fmt(a.monthlyRent * 0.92)} – ${fmt(a.monthlyRent * 1.08)}<span class="text-sm text-slate-400"> /mois</span>` : `${a.rent.toFixed(1).replace('.', ',')} €<span class="text-sm text-slate-400"> /m²/mois</span>`)
+        : (a.value ? `${fmtK(a.low)} – ${fmtK(a.high)}` : `${fmt(a.ppm)}<span class="text-sm text-slate-400"> /m²</span>`);
+
+      let reach = '';
+      if (a.affordable) reach = `Avec ${fmtK(r.budget)}, surface accessible ≈ <strong class="text-white">${Math.round(a.affordable)} m²</strong>`;
+      if (a.affordableRent) reach = `Avec ${fmt(r.budget)}/mois, surface accessible ≈ <strong class="text-white">${Math.round(a.affordableRent)} m²</strong>`;
+
+      const deg = Math.round(a.score * 3.6);
+      const ag = agencies(r, a);
+
+      $('#results').innerHTML = `
+        <div class="animate-pop space-y-4">
+          <div class="flex flex-wrap gap-2">${chips.map((c) => `<span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-200">${esc(c)}</span>`).join('')}</div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-2 rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-400">${mainLabel}</p>
+              <p class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-white">${main}</p>
+              <p class="mt-1 text-xs text-slate-500">Base ${r.cityLabel && r.city ? esc(r.cityLabel) : 'moyenne nationale'} : ${fmt(a.base)}/m² · ajusté type & critères : ${fmt(a.ppm)}/m²</p>
+              ${reach ? `<p class="mt-3 text-sm text-slate-300">${reach}</p>` : ''}
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4 flex flex-col items-center justify-center">
+              <div class="gauge h-24 w-24 rounded-full grid place-items-center" style="--deg:${deg}deg">
+                <div class="h-[78px] w-[78px] rounded-full bg-[#0e0c22] grid place-items-center"><span class="font-display text-2xl font-bold text-white">${a.score}</span></div>
+              </div>
+              <p class="mt-2 text-xs text-slate-400">Score ${r.intent === 'vendre' ? 'juste prix' : 'faisabilité'}</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+            <p class="font-display font-semibold ${v.tone}">${v.title}</p>
+            <p class="mt-1 text-sm text-slate-300">${v.text}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <p class="text-xs text-slate-400">Tension du marché</p>
+              <div class="mt-2 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${a.tension}%;background:linear-gradient(90deg,#22d3ee,#8b5cf6)"></div></div>
+              <p class="mt-2 text-sm font-semibold text-white">${a.tension >= 70 ? 'Forte' : a.tension >= 45 ? 'Modérée' : 'Faible'} (${a.tension}/100)</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <p class="text-xs text-slate-400">Délai moyen ${isRent ? 'de location' : 'de vente'}</p>
+              <p class="mt-2 font-display text-2xl font-bold text-white">${isRent ? Math.max(7, Math.round(a.delay / 3)) : a.delay} j</p>
+              <p class="text-xs text-slate-500">estimation indicative</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-violet-400/25 bg-violet-500/[.07] p-4">
+            <p class="font-display font-semibold text-white">🤝 Profil d'agence recherché pour vous</p>
+            <ul class="mt-2 space-y-1.5 text-sm text-slate-300">
+              ${ag.map((x) => `<li class="flex gap-2"><span class="text-cyan-300">›</span><span>${esc(x)}</span></li>`).join('')}
+            </ul>
+            <a href="#captureWrap" class="mt-3 inline-block text-sm font-semibold text-cyan-300 hover:text-white">Être mis en relation gratuitement →</a>
+          </div>
+        </div>`;
+
+      $('#leadAnalysis').value = [
+        `Demande : ${r.raw}`, `Intention : ${intentLabel}`, `Type : ${r.type}`, `Ville : ${r.cityLabel || 'n.c.'}`,
+        `Surface : ${r.surface ? Math.round(r.surface) + ' m²' : 'n.c.'}`, `Pièces : ${r.rooms || 'n.c.'}`,
+        `Budget : ${r.budget ? (r.monthly ? fmt(r.budget) + '/mois' : fmt(r.budget)) : 'n.c.'}`,
+        `Estimation : ${isRent ? (a.monthlyRent ? fmt(a.monthlyRent) + '/mois' : '-') : (a.value ? fmt(a.value) : fmt(a.ppm) + '/m²')}`,
+        `Score : ${a.score}/100 — ${v.title}`, `Critères : ${r.features.join(', ') || 'aucun'}`
+      ].join('\n');
+    }
+
+    const steps = ['Lecture de votre demande…', 'Extraction des critères (ville, surface, budget)…', 'Comparaison avec les prix du secteur…', 'Calcul du juste prix et de la tension…', 'Matching des agences pertinentes…'];
+
+    function run() {
+      const text = $('#query').value.trim();
+      if (text.length < 6) { $('#query').focus(); $('#query').classList.add('ring-2', 'ring-rose-500'); setTimeout(() => $('#query').classList.remove('ring-2', 'ring-rose-500'), 900); return; }
+      $('#emptyState').classList.add('hidden'); $('#results').classList.add('hidden'); $('#thinking').classList.remove('hidden');
+      $('#analyzeBtn').disabled = true;
+      let i = 0;
+      $('#thinkingText').textContent = steps[0];
+      const timer = setInterval(() => { i++; if (i < steps.length) $('#thinkingText').textContent = steps[i]; }, 320);
+      setTimeout(() => {
+        clearInterval(timer);
+        const r = parseQuery(text); const a = analyze(r); render(r, a); showMatches(r);
+        $('#thinking').classList.add('hidden'); $('#results').classList.remove('hidden');
+        $('#captureWrap').classList.remove('hidden');
+        $('#analyzeBtn').disabled = false;
+        if (window.innerWidth < 1024) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 1700);
+    }
+
+    $('#analyzeBtn').addEventListener('click', run);
+    $('#query').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
+    document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { $('#query').value = b.dataset.ex; run(); }));
+
+    /* ===== Biens à vendre (fichier annonces.json, géré dans GitHub) ===== */
+    let BIENS = [];
+    const DPE_COLORS = { A: '#009c6d', B: '#52b153', C: '#a5cc74', D: '#f4e70f', E: '#f0b40f', F: '#eb8235', G: '#d7221f' };
+    const eur = (n) => Number(n).toLocaleString('fr-FR') + ' €';
+    const safeUrl = (u) => (/^(https:\/\/|\.\/|photos\/)[^"'<>\s]*$/i.test(String(u)) ? String(u) : '');
+    const placeholder = () => `<div class="h-full w-full grid place-items-center" style="background:linear-gradient(160deg,#1b1840,#0d0c22)">
+        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.4" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+      </div>`;
+    const dpeBadge = (c, label) => {
+      const k = String(c || '').toUpperCase();
+      if (!DPE_COLORS[k]) return `<span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-slate-300">${label} : ${esc(c || 'n.c.')}</span>`;
+      return `<span class="rounded-md px-2 py-0.5 text-[11px] font-bold" style="background:${DPE_COLORS[k]};color:${'DE'.includes(k) ? '#1f1d0a' : '#fff'}">${label} ${k}</span>`;
+    };
+    function card(b) {
+      const img = safeUrl((b.photos || [])[0]);
+      return `<button type="button" data-bien="${esc(b.id)}" class="bien-card text-left glass rounded-3xl overflow-hidden hover:-translate-y-1 transition focus:outline-none focus:ring-2 focus:ring-violet-400">
+        <div class="relative aspect-[4/3] bg-[#0d0c22]">
+          ${img ? `<img src="${esc(img)}" alt="${esc(b.titre || b.type)}" loading="lazy" class="h-full w-full object-cover">` : placeholder()}
+          ${b.exemple ? '<span class="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-amber-950">Exemple</span>' : ''}
+          ${(b.photos || []).length ? `<span class="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white">${b.photos.length} photo${b.photos.length > 1 ? 's' : ''}</span>` : '<span class="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white">Photos à venir</span>'}
+        </div>
+        <div class="p-4">
+          <p class="font-display text-xl font-bold text-white">${eur(b.prix)}</p>
+          <p class="mt-1 text-sm text-slate-300">${esc(b.type)} · ${esc(b.surface)} m²${b.pieces ? ' · ' + esc(b.pieces) + ' pièces' : ''}</p>
+          <p class="text-sm text-slate-400">${esc(b.ville)}${b.cp ? ' (' + esc(b.cp) + ')' : ''}</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">${dpeBadge(b.dpe, 'DPE')}${dpeBadge(b.ges, 'GES')}</div>
+        </div>
+      </button>`;
+    }
+    function bindCards(root) {
+      root.querySelectorAll('.bien-card').forEach((el) => el.addEventListener('click', () => openBien(el.dataset.bien)));
+    }
+    function renderBiens() {
+      const v = $('#fVille').value, t = $('#fType').value, bmax = Number($('#fBudget').value) || Infinity, tri = $('#fTri').value;
+      let list = BIENS.filter((b) => (!v || b.ville === v) && (!t || b.type === t) && Number(b.prix) <= bmax);
+      const sorts = { 'prix-asc': (x, y) => x.prix - y.prix, 'prix-desc': (x, y) => y.prix - x.prix, surface: (x, y) => y.surface - x.surface, recent: (x, y) => String(y.date || '').localeCompare(String(x.date || '')) };
+      list.sort(sorts[tri] || sorts.recent);
+      $('#biensGrid').innerHTML = list.map(card).join('');
+      bindCards($('#biensGrid'));
+      $('#biensEmpty').classList.toggle('hidden', list.length > 0);
+      $('#biensCount').textContent = list.length ? `${list.length} bien${list.length > 1 ? 's' : ''} disponible${list.length > 1 ? 's' : ''}` : '';
+    }
+    function openBien(id) {
+      const b = BIENS.find((x) => String(x.id) === String(id)); if (!b) return;
+      const photos = (b.photos || []).map(safeUrl).filter(Boolean);
+      const gallery = photos.length
+        ? `<div class="flex overflow-x-auto snap-x snap-mandatory" style="scrollbar-width:none">${photos.map((p, i) => `<img src="${esc(p)}" alt="Photo ${i + 1} — ${esc(b.titre || b.type)}" class="snap-center shrink-0 w-full aspect-[4/3] object-cover">`).join('')}</div>
+           ${photos.length > 1 ? `<p class="px-5 pt-2 text-xs text-slate-400">← Faites glisser pour voir les ${photos.length} photos →</p>` : ''}`
+        : `<div class="aspect-[16/9]">${placeholder()}</div>`;
+      $('#bmBody').innerHTML = `
+        <div class="relative">${gallery}
+          <button type="button" id="bmClose" aria-label="Fermer" class="absolute right-3 top-3 h-11 w-11 rounded-full bg-black/60 text-white text-2xl leading-none">×</button>
+          ${b.exemple ? '<span class="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-amber-950">Annonce d\'exemple</span>' : ''}
+        </div>
+        <div class="p-5 sm:p-7">
+          <p class="text-xs text-slate-400">Réf. ${esc(b.id)}</p>
+          <h3 id="bmTitle" class="mt-1 font-display text-2xl font-bold text-white">${esc(b.titre || b.type + ' ' + b.surface + ' m²')}</h3>
+          <p class="mt-1 text-slate-300">${esc(b.ville)}${b.cp ? ' (' + esc(b.cp) + ')' : ''}</p>
+          <div class="mt-4 flex flex-wrap items-end gap-x-6 gap-y-2">
+            <p class="font-display text-3xl font-extrabold text-white">${eur(b.prix)}</p>
+            <p class="text-sm text-slate-400">Honoraires : ${esc(b.honoraires || 'à la charge du vendeur')}</p>
+          </div>
+          <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-white/5 p-3"><p class="text-xs text-slate-400">Surface</p><p class="font-semibold text-white">${esc(b.surface)} m²</p></div>
+            <div class="rounded-2xl bg-white/5 p-3"><p class="text-xs text-slate-400">Pièces</p><p class="font-semibold text-white">${esc(b.pieces || '—')}</p></div>
+            <div class="rounded-2xl bg-white/5 p-3"><p class="text-xs text-slate-400">Chambres</p><p class="font-semibold text-white">${esc(b.chambres || '—')}</p></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">${dpeBadge(b.dpe, 'Classe énergie')}${dpeBadge(b.ges, 'Classe climat')}</div>
+          ${b.depenses_energie ? `<p class="mt-2 text-xs text-slate-400">Montant estimé des dépenses annuelles d'énergie : ${esc(b.depenses_energie)}</p>` : ''}
+          ${(b.atouts || []).length ? `<div class="mt-4 flex flex-wrap gap-2">${b.atouts.map((x) => `<span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">${esc(x)}</span>`).join('')}</div>` : ''}
+          ${b.description ? `<p class="mt-5 text-sm leading-relaxed text-slate-300" style="white-space:pre-line">${esc(b.description)}</p>` : ''}
+          <p class="mt-4 text-xs text-slate-500">Bien proposé par : ${esc(b.agence || 'agence partenaire')}</p>
+          <form class="bien-contact mt-6 grid gap-3 sm:grid-cols-2" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST">
+            <input type="hidden" name="_subject" value="Extrélia Immo — Demande sur le bien ${esc(b.id)}" />
+            <input type="hidden" name="bien" value="${esc(b.id)} — ${esc(b.type)} ${esc(b.surface)} m² — ${esc(b.ville)} — ${esc(b.prix)} €" />
+            <input type="hidden" name="agence" value="${esc(b.agence || '')}" />
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+            <input required name="prenom" class="field" placeholder="Prénom" autocomplete="given-name" />
+            <input required type="tel" name="telephone" class="field" placeholder="Téléphone" autocomplete="tel" />
+            <input type="email" name="email" class="field sm:col-span-2" placeholder="E-mail (facultatif)" autocomplete="email" />
+            <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-slate-400">
+              <input required type="checkbox" name="consentement_rgpd" value="oui" class="mt-0.5 h-4 w-4 accent-violet-500" />
+              J'accepte que mes coordonnées soient transmises à l'agence qui propose ce bien (<a href="./confidentialite.html" class="underline">confidentialité</a>).
+            </label>
+            <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-semibold text-white">Demander une visite →</button>
+            <p class="form-status sm:col-span-2 text-sm"></p>
+          </form>
+        </div>`;
+      $('#bienModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+      $('#bmClose').addEventListener('click', closeBien); $('#bmClose').focus();
+      bindForm($('#bmBody').querySelector('form'));
+    }
+    function closeBien() { $('#bienModal').classList.add('hidden'); document.body.style.overflow = ''; }
+    $('#bienModal').addEventListener('click', (e) => { if (e.target === $('#bienModal') || e.target === $('#bienModal').firstElementChild) closeBien(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#bienModal').classList.contains('hidden')) closeBien(); });
+
+    function showMatches(r) {
+      if (!BIENS.length || r.intent === 'louer' || r.intent === 'vendre' || r.intent === 'estimer') return;
+      let m = BIENS.filter((b) => (!r.city || norm(b.ville) === norm(r.city)) && (!r.budget || r.monthly || Number(b.prix) <= r.budget * 1.05) && (({ appartement: 'Appartement', studio: 'Appartement', loft: 'Appartement', maison: 'Maison', terrain: 'Terrain' })[r.type] || b.type) === b.type);
+      if (!m.length) return;
+      m = m.slice(0, 3);
+      const box = document.createElement('div');
+      box.className = 'mt-4';
+      box.innerHTML = `<p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Biens disponibles qui correspondent</p><div class="grid gap-3 sm:grid-cols-3">${m.map(card).join('')}</div>`;
+      $('#results').firstElementChild.appendChild(box);
+      bindCards(box);
+    }
+
+    fetch('./annonces.json', { cache: 'no-cache' })
+      .then((res) => res.ok ? res.json() : [])
+      .then((data) => {
+        BIENS = Array.isArray(data) ? data.filter((b) => b && b.id && b.prix && b.ville) : [];
+        const villes = [...new Set(BIENS.map((b) => b.ville))].sort((x, y) => x.localeCompare(y, 'fr'));
+        $('#fVille').innerHTML = '<option value="">Toutes les villes</option>' + villes.map((v) => `<option>${esc(v)}</option>`).join('');
+        renderBiens();
+      })
+      .catch(() => renderBiens());
+    ['#fVille', '#fType', '#fBudget', '#fTri'].forEach((id) => $(id).addEventListener('change', renderBiens));
+
+    /* ===== Envoi des formulaires vers Formspree (AJAX, repli POST classique) ===== */
+    function bindForm(form) {
+      form.addEventListener('submit', async (e) => {
+        if (form.action.includes('VOTRE_ID_FORMSPREE')) {
+          e.preventDefault();
+          form.querySelector('.form-status').innerHTML = '<span class="text-amber-300">⚠️ Formulaire non configuré : remplacez VOTRE_ID_FORMSPREE par votre identifiant Formspree (voir README).</span>';
+          return;
+        }
+        if (!window.fetch) return; // repli : envoi classique
+        e.preventDefault();
+        const status = form.querySelector('.form-status');
+        const btn = form.querySelector('button');
+        btn.disabled = true; btn.style.opacity = .6; status.textContent = 'Envoi en cours…'; status.className = 'form-status sm:col-span-2 text-sm text-slate-300';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (res.ok) { form.reset(); status.innerHTML = '<span class="text-emerald-300">✅ Merci ! Votre demande a bien été envoyée.</span>'; }
+          else { status.innerHTML = '<span class="text-rose-300">Une erreur est survenue. Réessayez dans un instant.</span>'; }
+        } catch { status.innerHTML = '<span class="text-rose-300">Pas de connexion. Réessayez une fois en ligne.</span>'; }
+        btn.disabled = false; btn.style.opacity = 1;
+      });
+    }
+    document.querySelectorAll('form[action*="formspree.io"]').forEach(bindForm);
+
+    /* ===== PWA : service worker + installation ===== */
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#installBtn').classList.remove('hidden'); });
+    $('#installBtn').addEventListener('click', async () => {
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').classList.add('hidden'); }
+      else $('#iosHint').classList.remove('hidden');
+    });
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (isIOS && !standalone) {
+      $('#installBtn').classList.remove('hidden');
+      try { if (!localStorage.getItem('extrelia-immo-ios-hint')) setTimeout(() => $('#iosHint').classList.remove('hidden'), 6000); } catch {}
+    }
+    $('#iosClose').addEventListener('click', () => { $('#iosHint').classList.add('hidden'); try { localStorage.setItem('extrelia-immo-ios-hint', '1'); } catch {} });
+  })();
+  </script>
+</body>
+</html>

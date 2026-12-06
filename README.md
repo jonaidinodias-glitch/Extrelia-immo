@@ -17,6 +17,7 @@ Site 100 % statique (HTML + Tailwind CSS via CDN + JavaScript), prêt pour **Git
 | `sw.js` | Service worker : cache hors ligne et installation PWA |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icônes de l'application (obligatoires pour l'installation) |
 | `mentions-legales.html`, `confidentialite.html` | Pages légales (compléter les champs surlignés en jaune : adresse, SIRET, e-mail, date) |
+| `annonces.json` | Les biens à vendre affichés sur le site (voir plus bas) |
 | `README.md` | Ce guide |
 
 ---
@@ -33,6 +34,40 @@ Le site n'affiche pas les prix pros : le pro demande ses tarifs via le formulair
 
 ---
 
+## Ajouter un bien à vendre (rubrique « Biens à vendre »)
+
+Les annonces sont dans le fichier `annonces.json`. Les agences t'envoient leurs biens avec le formulaire « Déposer un bien » (Espace Pros), puis tu les ajoutes :
+
+1. **Photos** : sur GitHub, ouvre le dépôt → **Add file** → **Upload files** → glisse les photos en les nommant par exemple `photos/AG01-1.jpg` (crée le dossier `photos/` en tapant `photos/` devant le nom). Format JPG, 1600 px de large maximum, 300 Ko environ par photo.
+2. **Fiche** : ouvre `annonces.json` → crayon ✏️ → copie un bloc existant entre `{` et `}`, colle-le, modifie les valeurs → **Commit changes**.
+3. Le bien apparaît sur le site en 1 à 2 minutes.
+
+Champs d'une fiche :
+
+| Champ | Obligatoire | Exemple |
+|---|---|---|
+| `id` | oui | `"AG01-001"` (unique) |
+| `date` | conseillé | `"2026-12-06"` (tri « Plus récents ») |
+| `titre` | conseillé | `"T3 lumineux avec balcon"` |
+| `type` | oui | `"Appartement"`, `"Maison"`, `"Terrain"` ou `"Local"` |
+| `ville`, `cp` | oui | `"Lille"`, `"59000"` |
+| `prix` | oui | `229000` (honoraires inclus, sans espace ni €) |
+| `honoraires` | oui (loi) | `"5 % TTC inclus, à la charge de l'acquéreur"` |
+| `surface`, `pieces`, `chambres` | surface oui | `65`, `3`, `2` |
+| `dpe`, `ges` | oui (loi) | `"C"` |
+| `depenses_energie` | oui si DPE | `"entre 780 € et 1 100 € par an"` |
+| `atouts` | non | `["Balcon", "Cave"]` |
+| `description` | non | texte libre |
+| `photos` | non | `["photos/AG01-1.jpg", "photos/AG01-2.jpg"]` |
+| `agence` | oui | nom de l'agence partenaire |
+| `exemple` | non | `true` uniquement pour les fiches de démonstration |
+
+**Avant le lancement, supprime les 3 fiches d'exemple** (`EX-001` à `EX-003`).
+
+Rappels : n'affiche que des biens dont l'agence a un mandat en cours (case cochée dans le formulaire), et retire un bien vendu le jour même où l'agence te prévient.
+
+---
+
 ## 1. Configurer Formspree (obligatoire pour recevoir les demandes)
 
 L'adresse `https://formspree.io` seule ne reçoit rien : chaque formulaire a besoin de **son identifiant**.
@@ -41,9 +76,11 @@ L'adresse `https://formspree.io` seule ne reçoit rien : chaque formulaire a bes
 2. Cliquez sur **New Form**, nommez-le « Extrélia Immo — Leads particuliers ».
 3. Copiez l'adresse fournie, du type `https://formspree.io/f/abcdwxyz`.
 4. Créez un second formulaire « Extrélia Immo — Partenaires » (conseillé, pour séparer les flux).
-5. Dans `index.html`, remplacez les **2 occurrences** de `https://formspree.io/f/VOTRE_ID_FORMSPREE` :
+5. Dans `index.html`, remplacez les **4 occurrences** de `https://formspree.io/f/VOTRE_ID_FORMSPREE` :
    - formulaire `id="leadForm"` → identifiant « Leads particuliers »
    - formulaire `id="proForm"` → identifiant « Partenaires »
+   - formulaire `id="bienForm"` (dépôt d'un bien par une agence) → identifiant « Partenaires » ou un 3e formulaire « Biens déposés »
+   - formulaire de demande de visite dans la fiche d'un bien (cherche `bien-contact`) → identifiant « Leads particuliers »
 
 Tant que l'identifiant n'est pas remplacé, le site affiche un message d'avertissement au lieu d'envoyer.
 

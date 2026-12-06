@@ -1,0 +1,75 @@
+[
+  {
+    "id": "EX-001",
+    "exemple": true,
+    "date": "2026-12-06",
+    "titre": "T3 lumineux avec balcon, proche métro",
+    "type": "Appartement",
+    "ville": "Lille",
+    "cp": "59000",
+    "prix": 229000,
+    "honoraires": "5 % TTC inclus, à la charge de l'acquéreur",
+    "surface": 65,
+    "pieces": 3,
+    "chambres": 2,
+    "dpe": "C",
+    "ges": "C",
+    "depenses_energie": "entre 780 € et 1 100 € par an (exemple)",
+    "atouts": [
+      "Balcon",
+      "Proche métro",
+      "Cave"
+    ],
+    "description": "Annonce d'exemple pour montrer le rendu d'une fiche.\nRemplacez-la par un vrai bien transmis par une agence partenaire.",
+    "photos": [],
+    "agence": "Agence partenaire (exemple)"
+  },
+  {
+    "id": "EX-002",
+    "exemple": true,
+    "date": "2026-12-05",
+    "titre": "Maison 4 chambres avec jardin et garage",
+    "type": "Maison",
+    "ville": "Arras",
+    "cp": "62000",
+    "prix": 239000,
+    "honoraires": "à la charge du vendeur",
+    "surface": 110,
+    "pieces": 6,
+    "chambres": 4,
+    "dpe": "D",
+    "ges": "D",
+    "atouts": [
+      "Jardin",
+      "Garage",
+      "Quartier calme"
+    ],
+    "description": "Annonce d'exemple pour montrer le rendu d'une fiche.\nRemplacez-la par un vrai bien transmis par une agence partenaire.",
+    "photos": [],
+    "agence": "Agence partenaire (exemple)"
+  },
+  {
+    "id": "EX-003",
+    "exemple": true,
+    "date": "2026-12-04",
+    "titre": "Maison de ville rénovée",
+    "type": "Maison",
+    "ville": "Lens",
+    "cp": "62300",
+    "prix": 139000,
+    "honoraires": "4 % TTC inclus, à la charge de l'acquéreur",
+    "surface": 90,
+    "pieces": 5,
+    "chambres": 3,
+    "dpe": "E",
+    "ges": "E",
+    "atouts": [
+      "Rénovée",
+      "Cour",
+      "Proche gare"
+    ],
+    "description": "Annonce d'exemple pour montrer le rendu d'une fiche.\nRemplacez-la par un vrai bien transmis par une agence partenaire.",
+    "photos": [],
+    "agence": "Agence partenaire (exemple)"
+  }
+]
